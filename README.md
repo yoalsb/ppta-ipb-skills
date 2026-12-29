@@ -24,7 +24,7 @@ Repositori ini menggunakan standar terbuka **Agent Skills** (`SKILL.md` + `refer
 ### 1. Menggunakan CLI (`npx skills`)
 
 ```bash
-npx skills add ultra-dot/ppta-ipb-skills
+npx skills add yoalsb/ppta-ipb-skills
 ```
 
 ### 2. Pemasangan Manual (Global atau Proyek)
@@ -42,13 +42,13 @@ Klon repositori ke direktori skill agen AI yang digunakan:
 Contoh perintah klon untuk Google Antigravity (Windows PowerShell):
 
 ```powershell
-git clone https://github.com/ultra-dot/ppta-ipb-skills.git "$HOME\.gemini\config\skills\ppta-ipb-2026"
+git clone https://github.com/yoalsb/ppta-ipb-skills.git "$HOME\.gemini\config\skills\ppta-ipb-2026"
 ```
 
 Contoh perintah klon untuk macOS / Linux (Claude Code atau Antigravity):
 
 ```bash
-git clone https://github.com/ultra-dot/ppta-ipb-skills.git ~/.gemini/config/skills/ppta-ipb-2026
+git clone https://github.com/yoalsb/ppta-ipb-skills.git ~/.gemini/config/skills/ppta-ipb-2026
 ```
 
 ---
