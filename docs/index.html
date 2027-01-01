@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PPTA IPB 2026 | Agent Skill</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <meta name="description" content="Pasang Agent Skill Pedoman Penyajian Tugas Akhir (PPTA) IPB University 2026 melalui prompt otomatis, Gemini/Claude/ChatGPT web, CLI, atau git clone." />
+  <link rel="preload" href="./assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ppta-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" rel="home">ppta<span class="accent-text">.</span>ipb</a>
+
+      <div class="nav-links">
+        <a href="#instalasi">Instalasi</a>
+        <a href="#contoh">Contoh</a>
+        <a class="nav-github" href="https://github.com/yoalsb/ppta-ipb-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ganti ke mode gelap" title="Mode gelap">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten-utama">
+    <!-- 1. HERO -->
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="ambient-glow hero-glow" aria-hidden="true"></div>
+      <div class="guide guide-v guide-left" aria-hidden="true"></div>
+      <div class="guide guide-v guide-right" aria-hidden="true"></div>
+      <div class="guide guide-h guide-top" aria-hidden="true"></div>
+
+      <div class="hero-inner reveal is-in">
+        <h1 class="hero-title" id="hero-title">
+          Pedoman tugas akhir<br />
+          <span class="select-box">
+            <span class="sel-handle h-tl" aria-hidden="true"></span>
+            <span class="sel-handle h-tr" aria-hidden="true"></span>
+            <span class="sel-handle h-bl" aria-hidden="true"></span>
+            <span class="sel-handle h-br" aria-hidden="true"></span>
+            <span class="accent-strong">IPB 2026.</span>
+          </span>
+        </h1>
+
+        <p class="hero-lead">
+          Satu Agent Skill berisi aturan PPTA IPB University 2026 untuk tata letak <code>.docx</code>,
+          EYD V, dan sitasi CSE Edisi ke-9. Pasang sekali, langsung dipakai di setiap sesi.
+        </p>
+
+        <div class="cli-pill" aria-label="Perintah instalasi cepat">
+          <span class="cli-prompt" aria-hidden="true">$</span>
+          <code class="cli-code">npx skills add yoalsb/ppta-ipb-skills</code>
+          <button type="button" class="pill-action" data-copy="npx skills add yoalsb/ppta-ipb-skills">Salin</button>
+        </div>
+
+        <a class="hero-jump" href="#instalasi">Lihat metode pemasangan lain</a>
+      </div>
+    </section>
+
+    <!-- 2. INSTALL HUB -->
+    <section class="section" id="instalasi" aria-labelledby="instalasi-title">
+      <div class="container">
+        <div class="section-intro center reveal">
+          <h2 id="instalasi-title">Pilih cara <span class="accent-strong">memasang.</span></h2>
+          <p>Dari satu kalimat ke AI Anda, unggah ke Gemini web, sampai <code>git clone</code> manual.</p>
+        </div>
+
+        <div class="terminal-wrap reveal">
+          <!-- Primary Mode Switcher -->
+          <div class="mode-tabs" role="tablist" aria-label="Metode pemasangan">
+            <button type="button" class="mode-btn" role="tab" aria-selected="true" data-mode="ask">Minta AI Anda</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="web">Gemini &amp; Web</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="manual">Terminal &amp; Manual</button>
+          </div>
+
+          <!-- Panel 1: Just ask your AI -->
+          <div class="mode-panel" id="panel-ask" role="tabpanel">
+            <p class="panel-lead">Tempel kalimat ini di obrolan agen AI Anda. Agen akan mengunduh dan menempatkan skill secara otomatis.</p>
+            <div class="prompt-install-box">
+              <p id="ask-prompt-text">Pasang skill <code>ppta-ipb-2026</code> dari <code>https://github.com/yoalsb/ppta-ipb-skills</code> ke direktori skill agen ini, lalu konfirmasi setelah terpasang.</p>
+              <button type="button" class="copy-solid-btn" data-copy="Pasang skill ppta-ipb-2026 dari https://github.com/yoalsb/ppta-ipb-skills ke direktori skill agen ini, lalu konfirmasi setelah terpasang.">Salin prompt</button>
+            </div>
+            <p class="terminal-note">
+              Cocok untuk Antigravity, Claude Code, Cursor, Codex, Gemini CLI, dan Windsurf.
+            </p>
+          </div>
+
+          <!-- Panel 2: Gemini Web, Claude.ai, ChatGPT -->
+          <div class="mode-panel" id="panel-web" role="tabpanel" hidden>
+            <div class="agent-pills" role="tablist" aria-label="Pilih platform web">
+              <button type="button" class="web-btn" role="tab" aria-selected="true" data-web="gemini">Gemini</button>
+              <button type="button" class="web-btn" role="tab" aria-selected="false" data-web="claude-web">Claude.ai</button>
+              <button type="button" class="web-btn" role="tab" aria-selected="false" data-web="chatgpt">ChatGPT</button>
+            </div>
+
+            <ol class="web-steps" id="web-steps">
+              <li>Unduh paket skill (<code>.zip</code>) dari repositori GitHub di bawah.</li>
+              <li>Buka <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">gemini.google.com</a>, lalu masuk ke <strong>Settings → Skills</strong> (atau menu <strong>Skills</strong> di sidebar).</li>
+              <li>Pilih <strong>Upload</strong> dan unggah berkas <code>.zip</code>. Setelah aktif, panggil dengan <code>/ppta-ipb-2026</code> atau tanyakan langsung.</li>
+            </ol>
+
+            <div class="web-actions">
+              <a class="web-dl-btn" href="https://github.com/yoalsb/ppta-ipb-skills/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Unduh ZIP repositori</a>
+              <a class="web-sec-link" href="https://raw.githubusercontent.com/yoalsb/ppta-ipb-skills/main/SKILL.md" target="_blank" rel="noopener noreferrer">Buka SKILL.md mentah</a>
+            </div>
+
+            <p class="terminal-note">
+              Pastikan isi arsip tetap berupa satu folder induk yang memuat <code>SKILL.md</code> dan <code>references/</code> (bukan berkas lepas). Jika akun Anda belum menampilkan menu Skills, lampirkan berkas <code>SKILL.md</code> langsung di obrolan.
+            </p>
+          </div>
+
+          <!-- Panel 3: Manual git clone -->
+          <div class="mode-panel" id="panel-manual" role="tabpanel" hidden>
+            <div class="terminal-bar">
+              <div class="agent-pills" role="tablist" aria-label="Pilih agen CLI">
+                <button type="button" class="agent-btn" role="tab" aria-selected="true" data-agent="antigravity">Antigravity</button>
+                <button type="button" class="agent-btn" role="tab" aria-selected="false" data-agent="claude">Claude Code</button>
+                <button type="button" class="agent-btn" role="tab" aria-selected="false" data-agent="cursor">Cursor</button>
+                <button type="button" class="agent-btn" role="tab" aria-selected="false" data-agent="codex">Codex</button>
+                <button type="button" class="agent-btn" role="tab" aria-selected="false" data-agent="gemini">Gemini CLI</button>
+                <button type="button" class="agent-btn" role="tab" aria-selected="false" data-agent="windsurf">Windsurf</button>
+              </div>
+
+              <div class="sub-toggles">
+                <div class="toggle-wrap">
+                  <span class="toggle-label">OS</span>
+                  <div class="toggle-group" role="group" aria-label="Sistem operasi">
+                    <button type="button" class="mini-btn" aria-pressed="true" data-os="unix">macOS / Linux</button>
+                    <button type="button" class="mini-btn" aria-pressed="false" data-os="win">Windows</button>
+                  </div>
+                </div>
+                <div class="toggle-wrap">
+                  <span class="toggle-label">Cakupan</span>
+                  <div class="toggle-group" role="group" aria-label="Cakupan pemasangan">
+                    <button type="button" class="mini-btn" aria-pressed="true" data-scope="global">Global</button>
+                    <button type="button" class="mini-btn" aria-pressed="false" data-scope="project">Per proyek</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="terminal-surface">
+              <pre><code id="install-cmd">git clone https://github.com/yoalsb/ppta-ipb-skills.git ~/.gemini/config/skills/ppta-ipb-2026</code></pre>
+              <button type="button" class="term-copy" id="install-copy-btn" data-copy="git clone https://github.com/yoalsb/ppta-ipb-skills.git ~/.gemini/config/skills/ppta-ipb-2026">Salin</button>
+            </div>
+
+            <p class="terminal-note" id="install-hint">
+              Lokasi target: <code>~/.gemini/config/skills/ppta-ipb-2026</code>. Jalankan <code>git pull</code> di dalamnya untuk memperbarui.
+            </p>
+          </div>
+
+          <div class="card-verify">
+            <a href="https://github.com/yoalsb/ppta-ipb-skills/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">Tinjau isi SKILL.md di GitHub sebelum memasang →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3 CONTOH PROMPT -->
+    <section class="section" id="contoh" aria-labelledby="contoh-title">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2 id="contoh-title">Langsung <span class="accent-strong">coba.</span></h2>
+          <p>Salin salah satu instruksi ini setelah skill terpasang.</p>
+        </div>
+
+        <div class="prompt-rows reveal">
+          <article class="prompt-row">
+            <div class="prompt-info">
+              <h3>Audit Bab I</h3>
+              <p>Periksa draf Bab I ini terhadap EYD V, satuan SI, dan aturan kata hubung namun/tetapi sesuai PPTA IPB 2026.</p>
+            </div>
+            <button type="button" class="ghost-copy" data-copy="Periksa draf Bab I ini terhadap EYD V, satuan SI, dan aturan kata hubung namun/tetapi sesuai PPTA IPB 2026.">Salin</button>
+          </article>
+
+          <article class="prompt-row">
+            <div class="prompt-info">
+              <h3>Rapikan daftar pustaka</h3>
+              <p>Ubah daftar pustaka ini ke format CSE Edisi ke-9 PPTA IPB 2026 lengkap dengan singkatan penerbit Suplemen 9.</p>
+            </div>
+            <button type="button" class="ghost-copy" data-copy="Ubah daftar pustaka ini ke format CSE Edisi ke-9 PPTA IPB 2026 lengkap dengan singkatan penerbit Suplemen 9.">Salin</button>
+          </article>
+
+          <article class="prompt-row">
+            <div class="prompt-info">
+              <h3>Kerangka tugas akhir</h3>
+              <p>Susun kerangka tugas akhir Prototipe Perangkat Lunak S1 sesuai PPTA IPB 2026 beserta target TKT wajibnya.</p>
+            </div>
+            <button type="button" class="ghost-copy" data-copy="Susun kerangka tugas akhir Prototipe Perangkat Lunak S1 sesuai PPTA IPB 2026 beserta target TKT wajibnya.">Salin</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- 4. DISCLAIMER -->
+    <section class="disclaimer-band" aria-labelledby="disclaimer-title">
+      <div class="container">
+        <div class="disclaimer-box">
+          <h2 id="disclaimer-title">Catatan &amp; Penyangkalan</h2>
+          <p>
+            Repositori ini merupakan alat bantu independen dan bukan rilisan resmi IPB University.
+            Penggunaan di luar kendali pembuat, termasuk keputusan penyuntingan serta keluaran agen AI yang dihasilkan,
+            sepenuhnya menjadi tanggung jawab pengguna.
+          </p>
+          <p>
+            Seluruh isi aturan mengacu pada <strong>Peraturan Rektor IPB Nomor 48 Tahun 2025</strong>,
+            buku resmi <em>Pedoman Penyajian Tugas Akhir IPB</em> Cetakan 1 (Januari 2026, QRCBN <code>62-2677-7420-151</code>),
+            Suplemen 1-9 (ID &amp; EN), serta 18 templat <code>.dotx</code> resmi.
+            Untuk kepastian akhir dan pembaruan terbaru, tetap merujuk pada <a href="https://ipb.link/suplemen-ppta" target="_blank" rel="noopener noreferrer">publikasi resmi IPB</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. SIMPLE SYNCED FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Acuan Perrek IPB No. 48/2025 · Bukan rilisan resmi IPB University</span>
+      <div class="footer-links">
+        <a href="https://ipb.link/suplemen-ppta" target="_blank" rel="noopener noreferrer">Suplemen resmi</a>
+        <a href="https://github.com/yoalsb/ppta-ipb-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/yoalsb/ppta-ipb-skills/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>
+        <a href="https://github.com/yoalsb" target="_blank" rel="noopener noreferrer">yoalsb</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js?v=4" defer></script>
+</body>
+</html>
