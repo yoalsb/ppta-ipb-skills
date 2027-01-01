@@ -1,108 +1,124 @@
 # PPTA IPB 2026 Agent Skill
 
-Agent Skill terbuka untuk membantu penyusunan, pemeriksaan kepatuhan, pemformatan, dan pengembangan perangkat lunak berbasis **Pedoman Penyajian Tugas Akhir (PPTA) Institut Pertanian Bogor 2026**.
+<p>
+  <a href="https://yoalsb.github.io/ppta-ipb-skills/"><img src="https://img.shields.io/badge/panduan-yoalsb.github.io-0a734a?style=flat" alt="Panduan & Video Instalasi" /></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standar-Agent_Skills-14131d?style=flat" alt="Standar Agent Skills" /></a>
+  <img src="https://img.shields.io/badge/acuan-Perrek_48%2F2025-14131d?style=flat" alt="Acuan Perrek IPB Nomor 48 Tahun 2025" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/lisensi-MIT-14131d?style=flat" alt="Lisensi MIT" /></a>
+</p>
 
-Seluruh aturan dalam repositori ini diringkas secara terstruktur dari **Peraturan Rektor IPB Nomor 48 Tahun 2025** (ditetapkan 15 Desember 2025, mencabut PPKI Edisi IV 2019, berlaku wajib paling lambat Semester Ganjil Tahun Akademik 2026/2027), buku resmi *Pedoman Penyajian Tugas Akhir Institut Pertanian Bogor* (Cetakan 1, Januari 2026, QRCBN `62-2677-7420-151`), seluruh **Suplemen 1-9 (Bahasa Indonesia & English)**, **18 templat resmi `.dotx`**, serta verifikasi silang **CSL IPB (`ipb.csl` dan `ipb_en.csl`)**.
+Panduan **Pedoman Penyajian Tugas Akhir (PPTA) IPB University 2026** dalam format Agent Skill. Membantu agen AI memeriksa draf, merapikan daftar pustaka, dan menerapkan aturan pemformatan `.docx` tanpa perlu mengunggah buku pedoman 104 halaman pada setiap sesi.
 
----
-
-## Kompatibilitas Agen AI
-
-Repositori ini menggunakan standar terbuka **Agent Skills** (`SKILL.md` + `references/` dengan prinsip *progressive disclosure*), sehingga dapat dipasang dan digunakan secara langsung pada berbagai agen AI modern:
-
-- Google Antigravity
-- Claude Code
-- Cursor
-- OpenAI Codex CLI
-- Gemini CLI
-- Windsurf dan agen lain yang mendukung format `SKILL.md`
+**[Buka halaman instalasi dan video tutorial →](https://yoalsb.github.io/ppta-ipb-skills/)**
 
 ---
 
-## Cara Pemasangan
+## Pemasangan
 
-### 1. Menggunakan CLI (`npx skills`)
+### 1. Melalui CLI (`npx skills`)
 
 ```bash
 npx skills add yoalsb/ppta-ipb-skills
 ```
 
-### 2. Pemasangan Manual (Global atau Proyek)
+Jalankan ulang perintah yang sama untuk memperbarui skill ke versi terbaru.
 
-Klon repositori ke direktori skill agen AI yang digunakan:
+### 2. Minta Agen AI Memasang
 
-| Agen AI | Lokasi Global | Lokasi Proyek (Workspace) |
+Tempel instruksi berikut langsung di obrolan agen AI Anda (Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, atau Windsurf):
+
+```text
+Pasang skill ppta-ipb-2026 dari https://github.com/yoalsb/ppta-ipb-skills ke direktori skill agen ini, lalu konfirmasi setelah terpasang.
+```
+
+<details>
+<summary>3. Gemini, Claude.ai, dan ChatGPT (Web)</summary>
+
+1. Unduh [paket ZIP repositori](https://github.com/yoalsb/ppta-ipb-skills/archive/refs/heads/main.zip).
+2. Unggah berkas `.zip` melalui menu **Skills** pada platform yang digunakan:
+   - **Gemini (`gemini.google.com`):** **Settings → Skills → Upload** (panggil dengan `/ppta-ipb-2026`).
+   - **Claude.ai:** **Settings → Customize → Skills → + → Upload a skill**.
+   - **ChatGPT:** **Skills → Create / Upload Skill** (panggil dengan `@ppta-ipb-2026`).
+3. Pastikan arsip memuat satu folder induk yang berisi `SKILL.md` dan `references/` (bukan berkas lepas). Jika akun belum menampilkan menu Skills, lampirkan berkas [SKILL.md](./SKILL.md) langsung di obrolan.
+
+</details>
+
+<details>
+<summary>4. Pemasangan Manual (<code>git clone</code>)</summary>
+
+Pilih lokasi sesuai agen AI yang digunakan:
+
+| Agen AI | Global | Per Proyek |
 |---|---|---|
 | **Google Antigravity** | `~/.gemini/config/skills/ppta-ipb-2026` | `.agents/skills/ppta-ipb-2026` |
 | **Claude Code** | `~/.claude/skills/ppta-ipb-2026` | `.claude/skills/ppta-ipb-2026` |
 | **Cursor** | `~/.cursor/skills/ppta-ipb-2026` | `.agents/skills/ppta-ipb-2026` |
 | **OpenAI Codex CLI** | `~/.codex/skills/ppta-ipb-2026` | `.agents/skills/ppta-ipb-2026` |
-| **Gemini CLI** | `~/.gemini/skills/ppta-ipb-2026` | `.agents/skills/ppta-ipb-2026` |
+| **Gemini CLI** | `~/.gemini/skills/ppta-ipb-2026` | `.gemini/skills/ppta-ipb-2026` *(alias: `.agents/skills/`)* |
+| **Windsurf** | `~/.codeium/windsurf/skills/ppta-ipb-2026` | `.windsurf/skills/ppta-ipb-2026` |
 
-Contoh perintah klon untuk Google Antigravity (Windows PowerShell):
-
-```powershell
-git clone https://github.com/yoalsb/ppta-ipb-skills.git "$HOME\.gemini\config\skills\ppta-ipb-2026"
-```
-
-Contoh perintah klon untuk macOS / Linux (Claude Code atau Antigravity):
+Contoh di **macOS / Linux**:
 
 ```bash
 git clone https://github.com/yoalsb/ppta-ipb-skills.git ~/.gemini/config/skills/ppta-ipb-2026
 ```
 
----
+Contoh di **Windows (PowerShell)**:
 
-## Struktur dan Arsitektur Hemat Konteks (*Progressive Disclosure*)
-
-Skill ini dipecah menjadi satu berkas ringkasan inti dan lima berkas referensi tematik agar agen AI hanya memuat bagian aturan yang benar-benar diperlukan pada suatu tugas:
-
-```text
-ppta-ipb-skills/
-├── SKILL.md                               # Ringkasan inti PPTA 2026 & tabel routing referensi
-├── references/
-│   ├── 01-jenis-ta-dan-etika.md           # Bab I-III & Suplemen 1-3 (8 jenis TA, TA Kelompok, Etika, AI, TKT)
-│   ├── 02-tata-letak-dan-ooxml.md         # Suplemen 1 teknis (A4, margin mirror, OOXML, sampul, 3 tingkat judul)
-│   ├── 03-kebahasaan-dan-suplemen4.md     # Bab IV-V & Suplemen 4 (EYD V, 17 frasa baku, SI, biologi, kimia)
-│   ├── 04-ilustrasi-dan-tabel.md          # Bab VI & Suplemen 2, 5, 6 (tabel 3 garis, grafik, foto, peta, video)
-│   └── 05-kepustakaan-cse9.md             # Bab VII & Suplemen 7-9 (CSE 9th, nama negara, 51 singkatan penerbit)
-├── LICENSE
-└── README.md
+```powershell
+git clone https://github.com/yoalsb/ppta-ipb-skills.git "$HOME\.gemini\config\skills\ppta-ipb-2026"
 ```
 
+Jalankan `git pull` di dalam folder skill untuk memperbarui, atau hapus folder tersebut untuk menghapus skill.
+
+</details>
+
+Sebelum memasang, Anda dapat meninjau isi [SKILL.md](./SKILL.md) secara langsung.
+
 ---
 
-## Ringkasan Cakupan Aturan
+## Isi Skill
 
-| Berkas Referensi | Cakupan Utama |
+Aturan dipecah menjadi satu berkas ringkas dan lima referensi tematik agar agen AI hanya memuat bagian yang relevan dengan tugas pengguna.
+
+| Berkas | Cakupan |
 |---|---|
-| [01-jenis-ta-dan-etika.md](./references/01-jenis-ta-dan-etika.md) | Dasar hukum Peraturan Rektor 48/2025, 8 bentuk tugas akhir (Skripsi/Tesis/Disertasi Model I & II, Prototipe Fisik, Desain, Perangkat Lunak, Rencana Bisnis, Produk Multimedia, Studi Kasus, Risalah Kebijakan khusus Magister), 2 model TA Berkelompok, 3 Komite Etik IPB (KEPK, KEH, KEPSH), *Do's & Don'ts* AI, redaksi resmi Deklarasi AI, target TKT 3-9, dan matriks 18 templat `.dotx`. |
-| [02-tata-letak-dan-ooxml.md](./references/02-tata-letak-dan-ooxml.md) | Kertas A4 (`21,0 × 29,7 cm`), margin bolak-balik Dalam 4 cm / Luar-Atas-Bawah 3 cm, nilai OOXML (`twips`), penomoran Romawi ke Arab, halaman genap Tim Penguji berhadapan halaman gasal Pengesahan, kebijakan digital-first + watermark IPB 50%, 15 warna sampul fisik fakultas/sekolah/strata, tipografi Times New Roman, dan hirarki judul maksimal 3 tingkat. |
-| [03-kebahasaan-dan-suplemen4.md](./references/03-kebahasaan-dan-suplemen4.md) | EYD Edisi V & KBBI VI, esai naratif pasif, aturan `namun` vs `tetapi/sedangkan/sehingga/dan`, 17 frasa baku, peluluhan `meN-`/`peN-` K-P-S-T, tanda baca, larangan overclaim (*hedging*), kaidah *tenses* bahasa Inggris akademik, penulisan bilangan, satuan SI, operator matematika, serta tata nama biologi dan kimia. |
-| [04-ilustrasi-dan-tabel.md](./references/04-ilustrasi-dan-tabel.md) | Tabel terbuka 3 garis horizontal (Tabel 29 & spesifikasi OOXML), judul gambar 2 ketukan, grafik <5 warna ramah buta warna tanpa efek 3D, foto TIFF/EPS minimal 300 ppi dengan skala garis & 3 redaksi izin reproduksi, 7 komponen wajib peta, Abstrak Grafis/Ringkasan Visual, video ilmiah, perujukan bermakna, dan 12 standar grafis desain teknik PUPR. |
-| [05-kepustakaan-cse9.md](./references/05-kepustakaan-cse9.md) | Gaya sitasi CSE Edisi ke-9 (2024), perubahan PPKI 4 (2019) ke PPTA (2026), kutipan langsung singkat (`Tahun:hlm` tanpa spasi) dan blok, aturan nama penulis antarnegara (Suplemen 7), pola daftar pustaka seluruh jenis sumber (jurnal, buku, prosiding, 10 jenis TA, paten, surat kabar, dokumen legal, larangan `anonim`, pangkalan data & perangkat lunak hanya di tubuh teks), serta 51 singkatan penerbit resmi (Suplemen 9). |
+| [SKILL.md](./SKILL.md) | Ringkasan spesifikasi inti PPTA 2026 dan tabel pengarah referensi. |
+| [01-jenis-ta-dan-etika.md](./references/01-jenis-ta-dan-etika.md) | 8 jenis TA, TA Berkelompok, komite etik, aturan & deklarasi AI, target TKT, dan matriks 18 templat `.dotx`. |
+| [02-tata-letak-dan-ooxml.md](./references/02-tata-letak-dan-ooxml.md) | Kertas A4, margin bolak-balik, nilai twips OOXML, penomoran halaman, watermark digital, 15 warna sampul, dan 3 tingkat judul. |
+| [03-kebahasaan-dan-suplemen4.md](./references/03-kebahasaan-dan-suplemen4.md) | EYD V, KBBI VI, peluluhan K-P-S-T, 17 frasa baku, anti-overclaim, angka, satuan SI, matematika, biologi, dan kimia. |
+| [04-ilustrasi-dan-tabel.md](./references/04-ilustrasi-dan-tabel.md) | Tabel terbuka 3 garis, grafik, foto dan izin reproduksi, peta, Abstrak Grafis, video ilmiah, serta standar desain PUPR. |
+| [05-kepustakaan-cse9.md](./references/05-kepustakaan-cse9.md) | Sitasi CSE Edisi ke-9, perubahan PPKI 4 ke PPTA 2026, nama antarnegara, pola sumber, dan 51 singkatan penerbit. |
 
 ---
 
 ## Contoh Penggunaan
 
-Setelah skill terpasang, pengguna dapat langsung memberikan instruksi seperti:
-
-- *"Periksa draf bab pendahuluan saya ini terhadap aturan kebahasaan EYD V, satuan SI, dan sitasi CSE 9th PPTA IPB 2026."*
-- *"Bantu ubah daftar pustaka ini agar sesuai format PPTA IPB 2026 lengkap dengan singkatan penerbit Suplemen 9."*
-- *"Susun kerangka tugas akhir jenis Prototipe Perangkat Lunak S1 sesuai PPTA IPB 2026 dan cek target TKT-nya."*
-- *"Periksa apakah tabel dan keterangan gambar pada dokumen `.docx` ini sudah mematuhi Suplemen 5 dan 6 PPTA IPB 2026."*
+- *"Periksa draf Bab I ini terhadap EYD V, satuan SI, dan aturan kata hubung namun/tetapi sesuai PPTA IPB 2026."*
+- *"Ubah daftar pustaka ini ke format CSE Edisi ke-9 PPTA IPB 2026 lengkap dengan singkatan penerbit Suplemen 9."*
+- *"Susun kerangka tugas akhir Prototipe Perangkat Lunak S1 sesuai PPTA IPB 2026 beserta target TKT wajibnya."*
+- *"Periksa format tabel terbuka 3-garis dan keterangan gambar pada dokumen `.docx` ini sesuai Suplemen 5 dan 6."*
 
 ---
 
-## Sumber Resmi dan Penyangkalan
+## Catatan dan Penyangkalan
 
-Repositori ini merupakan ringkasan teknis berbasis *Agent Skill* yang disusun untuk membantu mahasiswa, dosen, dan pengembang perangkat lunak menerapkan kaidah PPTA IPB 2026 secara konsisten. Dokumen resmi, templat `.dotx`, dan suplemen terbaru tetap mengacu pada publikasi resmi **Institut Pertanian Bogor (IPB University)**:
+Repositori ini merupakan alat bantu independen dan **bukan rilisan resmi IPB University**. Penggunaan di luar kendali pembuat, termasuk keputusan penyuntingan serta keluaran agen AI yang dihasilkan, sepenuhnya menjadi tanggung jawab pengguna.
 
-- Suplemen & Templat Resmi PPTA IPB: https://ipb.link/suplemen-ppta
+Seluruh isi aturan mengacu pada **Peraturan Rektor IPB Nomor 48 Tahun 2025** (ditetapkan 15 Desember 2025, wajib berlaku paling lambat Semester Ganjil 2026/2027), buku resmi *Pedoman Penyajian Tugas Akhir IPB* Cetakan 1 (Januari 2026, QRCBN `62-2677-7420-151`), **Suplemen 1-9 (ID & EN)**, **18 templat `.dotx`**, serta verifikasi silang `ipb.csl` dan `ipb_en.csl`.
+
+Repositori ini tidak menyertakan berkas PDF maupun templat `.dotx` resmi, dan berupa panduan aturan AI (bukan penyunting `.docx` otomatis mandiri).
+
+## Sumber Resmi IPB
+
+- Suplemen & Templat Resmi PPTA: https://ipb.link/suplemen-ppta
 - Panduan Pengesahan & Watermark Digital: https://ipb.link/pengesahan-tugasakhir
 - Komite Etik Penelitian IPB: https://kep.ipb.ac.id/
 
+## Kontribusi
+
+Menemukan ketidaksesuaian, salah ketik, atau pembaruan suplemen terbaru? Buka Issue atau kirim Pull Request beserta rujukan halaman atau suplemen PPTA resminya.
+
 ## Lisensi
 
-Kode dan dokumentasi struktur skill dalam repositori ini dirilis di bawah lisensi [MIT](./LICENSE). Hak cipta atas buku *Pedoman Penyajian Tugas Akhir Institut Pertanian Bogor* sepenuhnya dimiliki oleh Institut Pertanian Bogor.
+Struktur dan ringkasan skill dalam repositori ini dirilis di bawah lisensi [MIT](./LICENSE). Hak cipta buku *Pedoman Penyajian Tugas Akhir Institut Pertanian Bogor* sepenuhnya dimiliki oleh Institut Pertanian Bogor.
