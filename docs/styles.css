@@ -773,6 +773,53 @@ code {
   color: var(--accent-btn-ink);
 }
 
+/* Video Tutorial Band (Balanced Editorial Split) */
+.video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 290px);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.video-copy h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+.video-copy p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  max-width: 44ch;
+}
+
+.video-frame {
+  width: 100%;
+  max-width: 290px;
+  justify-self: end;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--pure);
+  box-shadow: 0 24px 60px rgba(20, 19, 29, 0.08);
+}
+
+:root[data-theme="dark"] .video-frame {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #0c0b12;
+}
+
 /* Disclaimer Band (Flat Editorial) */
 .disclaimer-band {
   padding: 0 clamp(1.25rem, 4vw, 2rem) clamp(3.5rem, 6vw, 4.75rem);
@@ -899,5 +946,15 @@ code {
   .copy-solid-btn,
   .ghost-copy {
     align-self: flex-start;
+  }
+
+  .video-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .video-frame {
+    justify-self: center;
+    max-width: 300px;
   }
 }
